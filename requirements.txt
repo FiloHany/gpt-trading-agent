@@ -1,0 +1,8 @@
+MetaTrader5
+openai
+langchain
+langchain-openai
+pandas
+numpy
+telethon
+python-dotenv

@@ -1,0 +1,538 @@
+# 🗺️ COMPLETE WORKSPACE VISUAL MAP
+## Your Full Trading System Project Structure
+
+```
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃                    YOUR TRADING SYSTEM WORKSPACE                             ┃
+┃                    Professional Multi-Agent Architecture                     ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+📁 YOUR_PROJECT_ROOT/
+│
+├── 🎯 MAIN ENTRY POINTS
+│   ├── 📄 main_multi_agent.py          ⭐ NEW - Run this for v5.0 system
+│   └── 📄 main.py                       🔒 OLD - Keep as backup
+│
+├── 🤖 MULTI-AGENT SYSTEM (NEW)
+│   └── 📁 agents/
+│       ├── 📄 __init__.py               (Package marker)
+│       │
+│       ├── 📄 base_agent.py             🏗️  Foundation
+│       │   ├── class BaseAgent          (Abstract base)
+│       │   ├── class AgentDecision      (BUY/SELL/HOLD/VETO)
+│       │   └── class AgentRecommendation (Structured output)
+│       │
+│       ├── 📄 risk_supervisor_agent.py  🛡️  Guardian (40% + VETO)
+│       │   ├── Position limits
+│       │   ├── Drawdown monitoring
+│       │   ├── Circuit breaker (30%)
+│       │   ├── Correlation tracking
+│       │   └── Dynamic sizing
+│       │
+│       ├── 📄 technical_analyst_agent.py 📊 Strategist (30%)
+│       │   ├── Multi-timeframe analysis
+│       │   │   ├── M15 (Entry)
+│       │   │   ├── H1  (Confirmation)
+│       │   │   ├── H4  (Direction)
+│       │   │   └── D1  (Trend)
+│       │   ├── Confluence scoring (0-100)
+│       │   ├── S/R identification
+│       │   └── SL/TP calculation
+│       │
+│       ├── 📄 specialist_agents.py      ⚡ Specialists
+│       │   ├── NewsStrategyAgent        (20% weight)
+│       │   │   ├── Event monitoring
+│       │   │   ├── Sentiment analysis
+│       │   │   └── Priority execution
+│       │   │
+│       │   ├── MarketRegimeAgent        (5% weight)
+│       │   │   ├── TRENDING
+│       │   │   ├── RANGING
+│       │   │   ├── CHOPPY
+│       │   │   └── BREAKOUT
+│       │   │
+│       │   ├── ScalpingSpecialistAgent  (5% weight)
+│       │   │   ├── M1/M5 analysis
+│       │   │   ├── EMA crossovers
+│       │   │   └── Quick in/out
+│       │   │
+│       │   └── PositionManagerAgent     (Non-voting)
+│       │       ├── Real-time (1s)
+│       │       ├── Breakeven (+10 pips)
+│       │       ├── Trailing (50-pip steps)
+│       │       └── Partial closes
+│       │
+│       └── 📄 orchestrator_agent.py     🎯 Master Coordinator
+│           ├── Polls all agents
+│           ├── Weighted consensus
+│           ├── Respects veto
+│           ├── 65% threshold
+│           └── Final execution
+│
+├── ⚙️ CORE CONFIGURATION
+│   ├── 📄 enums_configurations.py       ✨ ENHANCED
+│   │   ├── class TradingConfig
+│   │   │   ├── MT5 connection
+│   │   │   ├── Risk parameters
+│   │   │   ├── Agent weights ⭐ NEW
+│   │   │   ├── Multi-timeframe ⭐ NEW
+│   │   │   ├── Position management ⭐ NEW
+│   │   │   ├── Circuit breaker ⭐ NEW
+│   │   │   ├── News integration
+│   │   │   ├── Scalping config
+│   │   │   └── Validation ⭐ ENHANCED
+│   │   │
+│   │   ├── Enums:
+│   │   │   ├── OrderType (BUY/SELL)
+│   │   │   ├── TradeStatus
+│   │   │   ├── MarketBias
+│   │   │   ├── MarketRegime ⭐ NEW
+│   │   │   └── TradingSession ⭐ NEW
+│   │   │
+│   │   └── Presets: ⭐ NEW
+│   │       ├── create_conservative_config()
+│   │       ├── create_aggressive_config()
+│   │       └── create_scalping_config()
+│   │
+│   └── 📄 .env                          🔐 Environment Variables
+│       ├── MT5_ACCOUNT
+│       ├── MT5_PASSWORD
+│       ├── MT5_SERVER
+│       ├── OPENAI_API_KEY
+│       ├── RISK_PERCENT
+│       └── MAX_DAILY_LOSS
+│
+├── 🔧 TRADING COMPONENTS
+│   ├── 📄 tools.py                      🔨 MT5 Integration
+│   │   └── class EnhancedMT5Tools
+│   │       ├── connect_mt5()
+│   │       ├── get_market_data()
+│   │       ├── analyze_market_structure()
+│   │       ├── analyze_scalping_setup()
+│   │       ├── execute_trade_with_risk_management()
+│   │       ├── execute_scalping_trade()
+│   │       ├── execute_news_trade()
+│   │       ├── execute_liquidity_withdrawal()
+│   │       ├── get_open_positions()
+│   │       ├── monitor_and_manage_positions() ⭐ KEY
+│   │       ├── close_position()
+│   │       └── compute_news_sl_tp()
+│   │
+│   ├── 📄 risk_manager.py               🛡️  Risk Management
+│   │   └── class RiskManager
+│   │       ├── reset_daily_counters()
+│   │       ├── refresh_from_mt5()
+│   │       ├── is_in_cooldown()
+│   │       ├── get_dynamic_risk_scale()
+│   │       ├── can_open_new_position()
+│   │       ├── calculate_position_size()
+│   │       ├── calculate_position_size_enhanced() ⭐ NEW
+│   │       ├── validate_trade()
+│   │       └── validate_trade_enhanced() ⭐ NEW
+│   │
+│   └── 📄 agent.py                      🔒 OLD Agent (Keep for reference)
+│       └── class EnhancedSMCAgent
+│
+├── 📰 NEWS INTEGRATION
+│   ├── 📄 news_integration.py           📡 News Manager
+│   │   └── class NewsIntegration
+│   │       ├── initialize()
+│   │       ├── start_monitoring()
+│   │       ├── on_news_received()
+│   │       ├── get_recent_news_impact()
+│   │       └── mark_news_processed()
+│   │
+│   ├── 📄 news_telegram.py              📱 Telegram Bot
+│   │   └── class TelegramNewsBot
+│   │       ├── authenticate_client()
+│   │       ├── handle_news_message()
+│   │       ├── analyze_with_gpt()
+│   │       ├── send_signal()
+│   │       └── setup_event_handlers()
+│   │
+│   └── 📄 system_prompt.py              💬 AI Prompts
+│       └── System_prompt (Arabic/English)
+│
+├── 💾 DATA & LOGGING
+│   ├── 📄 trading_db.py                 🗄️  Database
+│   │   └── class TradingDatabase
+│   │       ├── log_trade()
+│   │       ├── log_analysis()
+│   │       ├── log_news_event()
+│   │       ├── get_performance_stats()
+│   │       └── get_recent_trades()
+│   │
+│   ├── 📄 loggings_.py                  📝 ENHANCED Logging
+│   │   ├── setup_logging() ⭐ ENHANCED
+│   │   ├── create_agent_logger() ⭐ NEW
+│   │   ├── log_trade_execution() ⭐ NEW
+│   │   ├── log_agent_decision() ⭐ NEW
+│   │   ├── log_performance_metrics() ⭐ NEW
+│   │   ├── log_exceptions() ⭐ NEW
+│   │   ├── class ColoredFormatter ⭐ ENHANCED
+│   │   ├── class StructuredFormatter ⭐ NEW
+│   │   └── class AgentLoggerAdapter ⭐ NEW
+│   │
+│   └── 📄 json_dump.py                  🔄 JSON Utils
+│       ├── safe_json_dumps()
+│       └── validate_json_string()
+│
+├── 📁 RUNTIME DATA
+│   ├── 📁 logs/                         📋 Log Files
+│   │   ├── trading_system_YYYYMMDD_HHMMSS.log  (Main)
+│   │   ├── errors.log                          (Errors only)
+│   │   ├── agent_activity_YYYYMMDD_HHMMSS.log  ⭐ NEW
+│   │   ├── trades_YYYYMMDD_HHMMSS.log          ⭐ NEW
+│   │   └── structured_YYYYMMDD_HHMMSS.jsonl    ⭐ NEW (optional)
+│   │
+│   ├── 📄 smc_trades.db                 💾 SQLite Database
+│   │   └── Tables:
+│   │       ├── trades
+│   │       ├── analysis_logs
+│   │       └── news_events
+│   │
+│   └── 📁 sessions/                     🔐 Telegram Sessions
+│       └── telegram_session.session
+│
+├── 📦 DEPENDENCIES
+│   ├── 📄 requirements.txt              📋 Python Packages
+│   │   ├── MetaTrader5
+│   │   ├── openai
+│   │   ├── langchain
+│   │   ├── langchain-openai
+│   │   ├── pandas
+│   │   ├── numpy
+│   │   ├── telethon
+│   │   └── python-dotenv
+│   │
+│   └── 📁 venv/                         🐍 Virtual Environment
+│       └── (Python packages installed here)
+│
+└── 📚 DOCUMENTATION
+    ├── 📄 README.md                     📖 Project README
+    ├── 📄 CHANGELOG.md                  📝 Version History
+    └── 📁 docs/                         📚 Additional Docs
+        ├── architecture.md
+        ├── api_reference.md
+        └── troubleshooting.md
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            SYSTEM EXECUTION FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+                            ┌─────────────────┐
+                            │   USER STARTS   │
+                            │  main_multi_    │
+                            │   agent.py      │
+                            └────────┬────────┘
+                                     │
+                    ┌────────────────┴────────────────┐
+                    │  Initialize Components          │
+                    │  - Config validation            │
+                    │  - MT5 connection              │
+                    │  - Database setup              │
+                    │  - Logging setup               │
+                    └────────────────┬────────────────┘
+                                     │
+                    ┌────────────────▼────────────────┐
+                    │  Initialize Agents              │
+                    │  1. Risk Supervisor             │
+                    │  2. Technical Analyst           │
+                    │  3. News Strategy               │
+                    │  4. Market Regime               │
+                    │  5. Scalping Specialist         │
+                    │  6. Position Manager            │
+                    └────────────────┬────────────────┘
+                                     │
+                    ┌────────────────▼────────────────┐
+                    │  Create Orchestrator            │
+                    │  - Register agents              │
+                    │  - Set weights                  │
+                    │  - Configure consensus          │
+                    └────────────────┬────────────────┘
+                                     │
+                    ┌────────────────▼────────────────┐
+                    │  Start Monitoring Threads       │
+                    │  Thread 1: Position Monitor (1s)│
+                    │  Thread 2: Analysis Cycle (60s) │
+                    └────────────────┬────────────────┘
+                                     │
+                         ┌───────────┴───────────┐
+                         │                       │
+        ┌────────────────▼──────┐   ┌───────────▼────────────┐
+        │ POSITION MANAGER      │   │ ORCHESTRATOR CYCLE     │
+        │ (Every 1 second)      │   │ (Every 60 seconds)     │
+        └────────────────┬──────┘   └───────────┬────────────┘
+                         │                      │
+        ┌────────────────▼──────────────────────▼────────────┐
+        │                                                     │
+        │  Check open positions              Poll all agents │
+        │  - Breakeven at +10 pips          - Risk (40%)     │
+        │  - Trailing (50-pip steps)        - Tech (30%)     │
+        │  - Partial closes                 - News (20%)     │
+        │  - Auto-close (4h)                - Regime (5%)    │
+        │                                   - Scalping (5%)  │
+        │                                                     │
+        │                                   Calculate         │
+        │                                   Consensus         │
+        │                                   (Need 65%)        │
+        │                                        │            │
+        │                                        ▼            │
+        │                            ┌──────────────────┐    │
+        │                            │ If consensus met │    │
+        │                            │ → Execute Trade  │    │
+        │                            └──────────────────┘    │
+        │                                        │            │
+        │  ◄─────────────────────────────────────┘            │
+        │  Monitor new position                               │
+        │                                                     │
+        └─────────────────────────────────────────────────────┘
+                                   │
+                                   │ Continue 24/7
+                                   ▼
+                           (Loop Forever)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        DECISION-MAKING CONSENSUS
+═══════════════════════════════════════════════════════════════════════════════
+
+                    ┌──────────────────────────┐
+                    │  MARKET CONDITIONS       │
+                    │  Current Price: 2640.50  │
+                    │  Spread: 0.3 pips        │
+                    │  Volatility: MEDIUM      │
+                    └──────────┬───────────────┘
+                               │
+                ┌──────────────┴──────────────┐
+                │                             │
+    ┌───────────▼──────────┐      ┌──────────▼─────────┐
+    │ RISK SUPERVISOR      │      │ TECHNICAL ANALYST  │
+    │ Check:               │      │ Analyze:           │
+    │ ✓ Daily P/L OK       │      │ M15: UPTREND       │
+    │ ✓ Positions 1/2      │      │ H1:  UPTREND       │
+    │ ✓ No cooldown        │      │ H4:  UPTREND       │
+    │ → HOLD (neutral)     │      │ D1:  UPTREND       │
+    │   40% × 0.8 = 32%    │      │ Confluence: 78/100 │
+    └──────────────────────┘      │ → BUY              │
+                                  │   30% × 0.85 = 25.5%│
+                                  └──────────┬──────────┘
+                                             │
+                ┌────────────────────────────┴────────────────────┐
+                │                                                 │
+    ┌───────────▼──────────┐     ┌──────────▼─────────┐ ┌───────▼────────┐
+    │ NEWS STRATEGY        │     │ MARKET REGIME      │ │ SCALPING       │
+    │ USD weakening        │     │ Environment:       │ │ Not ranging    │
+    │ Impact: 0.8          │     │ TRENDING           │ │ → HOLD         │
+    │ → STRONG BUY         │     │ → HOLD (context)   │ │   5% × 0.5     │
+    │   20% × 0.9 = 18%    │     │   5% × 0.7 = 3.5%  │ │   = 2.5%       │
+    └──────────────────────┘     └────────────────────┘ └────────────────┘
+                │                          │                      │
+                └──────────────────────────┴──────────────────────┘
+                                           │
+                              ┌────────────▼────────────┐
+                              │ CONSENSUS CALCULATION   │
+                              │ BUY:  25.5% + 18% = 43.5%│
+                              │ SELL: 0%                │
+                              │ HOLD: 32% + 3.5% + 2.5% │
+                              │       = 38%             │
+                              │                         │
+                              │ Winner: BUY with 43.5%  │
+                              │ BUT < 65% threshold     │
+                              │                         │
+                              │ → NO TRADE (HOLD)       │
+                              └─────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            FILE INTERACTION MAP
+═══════════════════════════════════════════════════════════════════════════════
+
+main_multi_agent.py
+        │
+        ├─► enums_configurations.py ──► TradingConfig
+        ├─► loggings_.py ──────────────► setup_logging()
+        ├─► tools.py ──────────────────► EnhancedMT5Tools
+        ├─► risk_manager.py ───────────► RiskManager
+        ├─► trading_db.py ─────────────► TradingDatabase
+        │
+        └─► agents/
+            ├─► base_agent.py ─────────► BaseAgent
+            │
+            ├─► risk_supervisor_agent.py
+            │   └─► Uses: risk_manager.py, tools.py
+            │
+            ├─► technical_analyst_agent.py
+            │   └─► Uses: tools.py (MTF analysis)
+            │
+            ├─► specialist_agents.py
+            │   ├─► NewsStrategyAgent
+            │   │   └─► Uses: news_integration.py
+            │   │       └─► Uses: news_telegram.py
+            │   ├─► MarketRegimeAgent
+            │   ├─► ScalpingSpecialistAgent
+            │   └─► PositionManagerAgent
+            │       └─► Uses: tools.py (position management)
+            │
+            └─► orchestrator_agent.py
+                └─► Coordinates all agents above
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        DATA FLOW THROUGH SYSTEM
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────┐
+│ MetaTrader 5 │
+└──────┬───────┘
+       │ Price data, positions, account info
+       ▼
+┌──────────────────┐
+│ EnhancedMT5Tools │ ◄─── Called by all agents
+└──────┬───────────┘
+       │ Formatted market data
+       ▼
+┌───────────────────┐
+│ All Agents        │
+│ - Analyze data    │
+│ - Make decisions  │
+└──────┬────────────┘
+       │ Recommendations
+       ▼
+┌───────────────────┐
+│ Orchestrator      │
+│ - Weighted votes  │
+│ - Consensus calc  │
+└──────┬────────────┘
+       │ If consensus met
+       ▼
+┌───────────────────┐
+│ Risk Supervisor   │
+│ - Final approval  │
+│ - Volume adjust   │
+└──────┬────────────┘
+       │ Approved trade
+       ▼
+┌───────────────────┐
+│ EnhancedMT5Tools  │
+│ - Execute order   │
+└──────┬────────────┘
+       │ Trade result
+       ▼
+┌───────────────────┐
+│ TradingDatabase   │ ◄─── All activity logged
+└──────┬────────────┘
+       │
+       ▼
+┌───────────────────┐
+│ Position Manager  │ ◄─── Monitors every 1 second
+│ - Breakeven       │
+│ - Trailing        │
+│ - Partial close   │
+└───────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                        KEY FILE RELATIONSHIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          CONFIGURATION LAYER                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  enums_configurations.py ──► Defines all parameters                        │
+│         │                                                                   │
+│         ├──► Used by: ALL files                                            │
+│         ├──► Provides: TradingConfig, Enums                                │
+│         └──► Features: Validation, Presets                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            EXECUTION LAYER                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  main_multi_agent.py ──► Entry point                                       │
+│         │                                                                   │
+│         ├──► Creates: Orchestrator                                         │
+│         ├──► Initializes: All agents                                       │
+│         ├──► Starts: Monitoring threads                                    │
+│         └──► Handles: Shutdown                                             │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           DECISION LAYER                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  orchestrator_agent.py ──► Coordinator                                     │
+│         │                                                                   │
+│         ├──► Polls: All agents                                             │
+│         ├──► Calculates: Consensus                                         │
+│         ├──► Executes: Trades                                              │
+│         └──► Logs: Decisions                                               │
+│                                                                             │
+│  All agents inherit from: base_agent.py                                    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            SUPPORT LAYER                                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  tools.py ──────────► MT5 operations (used by all agents)                 │
+│  risk_manager.py ───► Risk checks (used by Risk Supervisor)               │
+│  trading_db.py ─────► Data persistence (used by all)                      │
+│  loggings_.py ──────► Logging (used by all)                               │
+│  json_dump.py ──────► JSON utils (used for serialization)                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          INTEGRATION LAYER                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  news_integration.py ──► News manager                                      │
+│         │                                                                   │
+│         └──► news_telegram.py ──► Telegram bot                            │
+│                    │                                                        │
+│                    └──► system_prompt.py ──► AI prompts                   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          YOUR NEXT ACTIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+  1. 📖 Review this visual map to understand the complete structure
+  
+  2. 📁 Navigate to your project directory
+  
+  3. 📋 Copy new files:
+     - agents/ folder (6 files)
+     - main_multi_agent.py
+     - Enhanced enums_configurations.py
+     - Enhanced loggings_.py
+  
+  4. ⚙️ Configure .env file with your credentials
+  
+  5. ▶️ Run: python main_multi_agent.py
+  
+  6. 📊 Monitor logs/ directory for output
+  
+  7. 🎯 Review agent decisions in dashboard
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+           🎉 YOUR COMPLETE WORKSPACE IS NOW MAPPED! 🎉
+
+           Ready to deploy your institutional-grade
+           multi-agent trading system!
+
+═══════════════════════════════════════════════════════════════════════════════
+```
+
+**Visual map created! This shows your entire project structure, execution flow, and file relationships.** 🗺️✨
